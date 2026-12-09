@@ -119,11 +119,27 @@
   </style>
   <script>
     function tryNextExt(img, baseName, fallbackUrl) {
-      const exts = ['.png', '.jpg', '.JPG', '.PNG', '.jpeg', '.JPEG'];
+      const variants = [
+        baseName + '.png',
+        baseName + '.jpg',
+        baseName + '.JPG',
+        baseName + '.PNG',
+        baseName + '.jpeg',
+        baseName + '.JPEG',
+        baseName.toLowerCase() + '.png',
+        baseName.toLowerCase() + '.jpg',
+        baseName.toLowerCase() + '.JPG',
+        baseName.toLowerCase() + '.PNG'
+      ];
       let idx = parseInt(img.dataset.extIdx || '0', 10);
-      if (idx < exts.length) {
+      if (idx < variants.length) {
         img.dataset.extIdx = idx + 1;
-        img.src = baseName + exts[idx];
+        // Skip if identical to the initial src that already failed
+        if (img.getAttribute('src') === variants[idx]) {
+          tryNextExt(img, baseName, fallbackUrl);
+          return;
+        }
+        img.src = variants[idx];
       } else {
         img.onerror = null;
         img.src = fallbackUrl;
@@ -186,18 +202,18 @@
     <section id="projects"><div class="wrap">
       <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Projects & interests.</h2></div></div>
       <div class="cards">
-        <article class="card"><div class="visual"><img id="imgDigitalArt" src="DigitalArtwork.png" alt="Digital Painting of a curved race track with red and white kerbs" onerror="tryNextExt(this, 'DigitalArtwork', 'https://placehold.co/600x360/e7eee9/287c70?text=Digital+Painting')" /></div><div class="card-body"><div class="kicker">Digital art</div><h3>Digital Painting</h3><p>Personal illustrations and scenes created from imagination, exploring composition, colour and visual storytelling.</p></div></article>
-        <article class="card"><div class="visual"><img id="imgDesignWork" src="MascotLogo.png" alt="Shayan Gaming mascot logo graphic design" onerror="tryNextExt(this, 'MascotLogo', 'https://placehold.co/600x360/17211f/ffffff?text=Shayan+Gaming+Logo')" /></div><div class="card-body"><div class="kicker">Graphic design</div><h3>Design Work</h3><p>Promotional graphics, esports mascot logos, layouts and visual material created using Photoshop and Canva.</p></div></article>
+        <article class="card"><div class="visual"><img id="imgDigitalArt" src="./DigitalArtwork.png" alt="Digital Painting of a curved race track with red and white kerbs" onerror="tryNextExt(this, './DigitalArtwork', 'https://placehold.co/600x360/e7eee9/287c70?text=Digital+Painting')" /></div><div class="card-body"><div class="kicker">Digital art</div><h3>Digital Painting</h3><p>Personal illustrations and scenes created from imagination, exploring composition, colour and visual storytelling.</p></div></article>
+        <article class="card"><div class="visual" style="background:#111622;"><img id="imgDesignWork" src="./MascotLogo.png" alt="Shayan Gaming mascot logo graphic design" style="object-fit:contain; padding:8px;" onerror="tryNextExt(this, './MascotLogo', 'https://placehold.co/600x360/17211f/ffffff?text=Shayan+Gaming+Logo')" /></div><div class="card-body"><div class="kicker">Graphic design</div><h3>Design Work</h3><p>Promotional graphics, esports mascot logos, layouts and visual material created using Photoshop and Canva.</p></div></article>
         <a class="card" href="https://www.instagram.com/disposabledeco" target="_blank" rel="noopener noreferrer" style="cursor:pointer;">
-          <div class="visual" style="background:#f8e6df;"><img id="imgEcommerce" src="DisposableDeco.jpg" alt="Disposable Deco E-commerce brand logo" style="object-fit:contain;" onerror="tryNextExt(this, 'DisposableDeco', 'https://placehold.co/600x360/f8e6df/0c5c53?text=Disposable+Deco')" /></div>
+          <div class="visual" style="background:#f8e6df;"><img id="imgEcommerce" src="./DisposableDeco.jpg" alt="Disposable Deco E-commerce brand logo" style="object-fit:contain;" onerror="tryNextExt(this, './DisposableDeco', 'https://placehold.co/600x360/f8e6df/0c5c53?text=Disposable+Deco')" /></div>
           <div class="card-body">
             <div class="kicker">Entrepreneurship · Instagram ↗</div>
             <h3>E-commerce</h3>
             <p>Helping develop an online sales presence for a family disposable tableware business (@disposabledeco).</p>
           </div>
         </a>
-        <article class="card"><div class="visual"><img id="imgVixaPosters" src="VixaStall.jpg" alt="Vixa Posters event stall setup with framed and printed posters" onerror="tryNextExt(this, 'VixaStall', 'https://placehold.co/600x360/e7eee9/287c70?text=Vixa+Posters')" /></div><div class="card-body"><div class="kicker">Sales & events</div><h3>Vixa Posters</h3><p>Helped my cousin sell posters at two events and a school stall, including presenting products and speaking with customers.</p></div></article>
-        <article class="card"><div class="visual"><img id="imgPakiVines" src="PakiVinesVideo-Frame.png" alt="Paki Vines black-and-white comedy skit still" onerror="tryNextExt(this, 'PakiVinesVideo-Frame', 'https://placehold.co/600x360/17211f/ffffff?text=Paki+Vines+(Unlisted)')" /></div><div class="card-body"><div class="kicker">Content creation</div><h3>Paki Vines (Unlisted)</h3><p>Collaborated with friends on a comedy and gaming YouTube channel, producing around 20 videos over approximately 1.5 years.</p></div></article>
+        <article class="card"><div class="visual"><img id="imgVixaPosters" src="./VixaStall.jpg" alt="Vixa Posters event stall setup with framed and printed posters" onerror="tryNextExt(this, './VixaStall', 'https://placehold.co/600x360/e7eee9/287c70?text=Vixa+Posters')" /></div><div class="card-body"><div class="kicker">Sales & events</div><h3>Vixa Posters</h3><p>Helped my cousin sell posters at two events and a school stall, including presenting products and speaking with customers.</p></div></article>
+        <article class="card"><div class="visual"><img id="imgPakiVines" src="./PakiVinesVideo-Frame.png" alt="Paki Vines black-and-white comedy skit still" onerror="tryNextExt(this, './PakiVinesVideo-Frame', 'https://placehold.co/600x360/17211f/ffffff?text=Paki+Vines+(Unlisted)')" /></div><div class="card-body"><div class="kicker">Content creation</div><h3>Paki Vines (Unlisted)</h3><p>Collaborated with friends on a comedy and gaming YouTube channel, producing around 20 videos over approximately 1.5 years.</p></div></article>
       </div>
     </div></section>
 
